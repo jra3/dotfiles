@@ -360,7 +360,6 @@ This documents the default software stack configured in Omarchy:
   back to the pacman list, or the `claude` cask to the Brewfile: the copy lands
   behind mise's shims on PATH and is never run
 - `ccstatusline/` - Claude Code status line: the `ccstatusline` layout plus the `cc-pr-widget` PR/CI segment it shells out to; see `ccstatusline/README.md`
-- `slack/` - `slack://` deep-link handler that opens links in the browser (no desktop Slack app); see `slack/README.md`
 - `bambu-studio/` - BambuStudio launcher. `bambu-studio-launch` picks `GDK_SCALE` /
   `GDK_DPI_SCALE` from the focused monitor's scale at launch time, because BambuStudio
   forces X11 and Omarchy's XWayland draws at physical pixels. **Never hardcode a scale

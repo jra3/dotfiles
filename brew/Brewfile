@@ -67,9 +67,7 @@ cask "google-chrome"    # matches the google-chrome/ stow package
 # bundle` will abort the whole run if it can't prompt. Install it on its own
 # from a real terminal if a non-interactive bootstrap trips over it.
 cask "tailscale-app"
-cask "slack"            # the slack/ stow package routes slack:// to the browser on
-                        # Linux, where there is no desktop client; on macOS the
-                        # native app is installed and handles its own scheme.
+cask "slack"
 
 # --- Fonts (CaskaydiaMono matches the kitty config's font-family) ---
 cask "font-caskaydia-mono-nerd-font"

@@ -147,11 +147,19 @@ local function scratchpad(keys, description, name, class_prefix, launch)
   o.window("^" .. class_prefix:gsub("%.", "\\.") .. ".*", { workspace = "special:" .. name })
 end
 
--- Signal is a native app with an exact class, so it matches exactly.
-toggle_or_launch("SUPER + SHIFT + G", "Signal", "signal", function(class)
-  return class == "signal"
-end, o.launch("signal-desktop"))
-o.window("^signal$", { workspace = "special:signal" })
+-- Native apps have an exact class, so they match exactly.
+local function native_scratchpad(keys, description, name, class, launch)
+  toggle_or_launch(keys, description, name, function(c)
+    return c == class
+  end, launch)
+
+  o.window("^" .. class .. "$", { workspace = "special:" .. name })
+end
+
+native_scratchpad("SUPER + SHIFT + G", "Signal", "signal", "signal", o.launch("signal-desktop"))
+-- slack-desktop runs native Wayland, where its class is lowercase `slack`
+-- (the .desktop's StartupWMClass=Slack is the X11 name).
+native_scratchpad("SUPER + SHIFT + S", "Slack", "slack", "slack", o.launch("slack"))
 
 scratchpad("SUPER + SHIFT + A", "Claude", "claude", "chrome-claude.ai", o.launch_webapp("https://claude.ai"))
 scratchpad("SUPER + SHIFT + C", "Calendar", "calendar", "chrome-calendar.google.com", o.launch_webapp("https://calendar.google.com"))
@@ -159,7 +167,6 @@ scratchpad("SUPER + SHIFT + M", "Email", "mail", "chrome-mail.google.com", o.lau
 scratchpad("SUPER + SHIFT + Y", "YouTube", "youtube", "chrome-youtube.com", o.launch_webapp("https://youtube.com/"))
 scratchpad("SUPER + SHIFT + K", "Chessly", "chessly", "chrome-chessly.com", o.launch_webapp("https://chessly.com/home"))
 scratchpad("SUPER + SHIFT + N", "Notion", "notion", "chrome-app.notion.com", o.launch_webapp("https://app.notion.com/p/antimetal/"))
-scratchpad("SUPER + SHIFT + S", "Slack", "slack", "chrome-app.slack.com", o.launch_webapp("https://santoriai.slack.com/"))
 
 -- Apple Music runs under chromium, not Helium: it needs Widevine L1 for full
 -- playback. setsid keeps it off the compositor's process group.
