@@ -32,6 +32,7 @@ openssh
 pandoc-cli
 pnpm
 rbw
+slack-desktop
 steam
 stow
 syncthing
