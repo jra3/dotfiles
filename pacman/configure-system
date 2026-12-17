@@ -334,7 +334,7 @@ fi
 # --- Emacs: retire the daemon ---
 # We used to run emacs.service with a stowed drop-in. Emacs is no longer part of
 # this setup at all (removed 2026-12-17), so tear down whatever an older run of
-# this script left enabled. paperweight still had the daemon running on
+# this script left enabled. chonky still had the daemon running on
 # 2026-12-17. Delete this stanza once every machine has been through it.
 if systemctl --user list-unit-files emacs.service &>/dev/null; then
     if [ "$(systemctl --user is-enabled emacs 2>/dev/null)" != "disabled" ]; then

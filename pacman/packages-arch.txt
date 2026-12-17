@@ -1,6 +1,7 @@
 alacritty
 amd-ucode
 aws-cli-v2
+bambustudio-bin
 bats
 bats-assert
 bats-support

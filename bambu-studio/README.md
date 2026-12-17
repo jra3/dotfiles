@@ -1,7 +1,11 @@
 # bambu-studio — BambuStudio launcher with per-monitor GTK scaling
 
-BambuStudio is the AUR `bambustudio-bin` package (`/usr/bin/bambu-studio` →
-`/opt/bambustudio-bin/AppRun`). This package only owns how it is launched.
+BambuStudio is `bambustudio-bin` from Omarchy's pacman repo, listed in
+`pacman/packages-arch.txt` (`/usr/bin/bambu-studio` → `/opt/bambustudio-bin/AppRun`).
+It is Bambu's AppImage repackaged, so updates are a download. Never install the AUR
+`bambu-studio`: it builds from source and recompiles everything on every update.
+It does not declare a conflict with `bambustudio-bin`, so remove it first
+(`pacman -Rns bambu-studio`). This package only owns how it is launched.
 
 ## Contents
 
