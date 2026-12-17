@@ -7,8 +7,6 @@
 # a machine usable. If a package here exists solely for a Linux-only stow
 # package (hypr, waybar, voxtype, ...), it does not belong in this file.
 
-tap "d12frosted/emacs-plus"
-
 # --- Core utilities ---
 brew "git"
 brew "curl"
@@ -30,7 +28,6 @@ brew "git-delta"     # git/config sets core.pager = delta and interactive.diffFi
 # --- Terminal + editor ---
 brew "tmux"
 brew "neovim"
-brew "d12frosted/emacs-plus/emacs-plus@30"
 brew "herdr"         # terminal workspace manager; config in the herdr/ stow package
 
 # --- Development toolchains ---

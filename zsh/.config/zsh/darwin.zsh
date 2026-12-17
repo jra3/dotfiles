@@ -12,13 +12,9 @@ if [[ -d "$HOMEBREW_PREFIX/share/zsh/site-functions" ]]; then
     fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
 fi
 
-# Editor. Arch runs an Emacs daemon via systemd and talks to it with
-# emacsclient; there's no such unit here, so call the binary directly.
-if [[ -x "$HOMEBREW_PREFIX/bin/emacs" ]]; then
-    export EDITOR="$HOMEBREW_PREFIX/bin/emacs -nw"
-    export VISUAL="$EDITOR"
-    e() { "$HOMEBREW_PREFIX/bin/emacs" -nw "$@"; }
-fi
+# Editor
+export EDITOR=nvim
+export VISUAL=nvim
 
 # fzf
 if command -v fzf &>/dev/null; then

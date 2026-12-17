@@ -133,21 +133,6 @@ copy was the only record of the real value. It also left a new
 `~/.config/hypr/.luarc.json` behind (luals stub paths and the `hl`/`o` globals, for
 editing the Lua configs). That one is worth keeping, and stays host-local.
 
-### `omarchy-emacs-setup` moves `~/.emacs.d` aside — say no
-
-The personal Emacs config is a literate `config.org` in `~/.emacs.d`, its own repo
-(`github.com/jra3/dot-emacs`). It is **not** stow-managed and not in this repo.
-
-`omarchy-emacs-setup` wants Emacs to read `~/.config/emacs/`, and `~/.emacs.d` takes
-precedence over that, so it prompts `Move ~/.emacs.d to ~/.emacs.d.bak? [y/N]`.
-Answering `y` — as happened during the Quattro upgrade on 2026-08-23 — leaves Emacs
-booting Omarchy's 9-line default init and every personal binding silently gone. The
-config is not deleted, just renamed; move it back. **Answer `N`.** An Omarchy upgrade
-can re-run this, so re-check `~/.emacs.d` after one.
-
-The cost of declining is only Omarchy's theme/font syncing. To have both, load
-`/usr/share/omarchy-emacs/config/omarchy.el` from the personal config instead.
-
 ## Helium extensions are force-installed by policy
 
 Helium reads Chromium's policy directory, `/etc/chromium/policies/managed/*.json`
@@ -258,7 +243,7 @@ This documents the default software stack configured in Omarchy:
 | Desktop shell | **Omarchy shell** | One Quickshell process: bar, notifications, launcher, OSD, lock, idle. Replaced waybar, mako, walker, swayosd, hyprlock, hypridle |
 | Browser | **Helium** | Web browser. Its flags file and the `youtube-no-shorts` extension are the `helium/` package |
 | Files | **Nautilus** | GNOME Files, the `inode/directory` default. Sidebar shortcuts are `gtk/.config/gtk-3.0/bookmarks` |
-| Editor | **Emacs** | Text editor. No daemon: `emacs` is aliased to `emacs -nw` in the shell, `SUPER+SHIFT+E` opens a GUI frame |
+| Editor | **Omarchy default** | No editor config here. `EDITOR` comes from Omarchy's `omarchy-launch-editor` on Arch and is `nvim` on macOS. Emacs, its daemon and `SUPER+SHIFT+E` were removed 2026-12-17; that key is Omarchy's Email again |
 | AI | **Claude Code** | AI-powered coding assistant. Installed by **mise**, not pacman or brew (see `mise/`) |
 | VCS | **Git** | Version control with custom aliases |
 | GitHub | **gh** | GitHub CLI with `gh prs` for PR listing. From mise on Arch |
@@ -392,8 +377,7 @@ This documents the default software stack configured in Omarchy:
   preinstalled web apps, plus real entries for our own. Omarchy upgrades reinstate
   the ones we hide, so re-stow after an upgrade. The stubs also shadow unwanted
   entries from *pacman* packages, which is the only way to suppress a root-owned
-  `/usr/share/applications/` file that an upgrade would otherwise restore — the
-  three `emacs*` stubs leave `emacs.desktop` as the sole Emacs launcher entry
+  `/usr/share/applications/` file that an upgrade would otherwise restore
 - `qmk/` - Optional: host side of a Framework 16 ANSI keymap — the `qmk-mic-led-sync.py` daemon syncing mic/DND/voxtype/pomodoro state over raw HID, and `qmk-flash.py` for reflashing. The firmware half is a separate repo, `jra3/qmk_firmware` branch `fw16-john` at `~/jra3/qmk_firmware`; see `qmk/README.md`
 - `zai/` - z.ai's GLM Coding Plan as a fourth tab in Omarchy's agents panel.
   `omarchy-agent-usage-zai` prints the record contract the panel reads and a
@@ -439,7 +423,7 @@ This documents the default software stack configured in Omarchy:
 
 Run the `configure-system` for the current platform. Both are idempotent and safe to re-run.
 
-- **Arch:** `pacman/configure-system` — system services (Tailscale operator, Emacs daemon, sshd on the tailnet, power policy, pacman hooks).
+- **Arch:** `pacman/configure-system` — system services (Tailscale operator, retiring the old Emacs daemon, sshd on the tailnet, power policy, pacman hooks).
 - **macOS:** `brew/configure-system` — `~/tmp` (for the `TMPDIR` set in `.zshenv`), `~/.ssh/sockets`, the `~/.ssh/config` → `config.shared` include, the global mise tools, and the `gh-stack` extension.
 
 The macOS script deliberately does *not* emulate the Arch-only half (systemd units, sshd binding, UPower, xdg-mime). System preference tweaks live separately in `macos-defaults`, which is not called automatically because it restarts Dock and Finder.

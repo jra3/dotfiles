@@ -90,8 +90,6 @@ end
 -- Applications
 --------------------------------------------------------------------------------
 
--- GDK_BACKEND=wayland: the pgtk build picks X11 through XWayland otherwise.
-o.bind("SUPER + SHIFT + E", "Emacs", o.launch("env GDK_BACKEND=wayland emacs"))
 o.bind("SUPER + SHIFT + ALT + K", "Chess", { webapp = "https://chess.com/home", focus = true })
 o.bind("SUPER + SHIFT + SLASH", "Bitwarden vault", "omarchy-shell io.github.elevate08.qs-bitwarden-cli toggle")
 

@@ -332,10 +332,10 @@ if command -v helium-browser &>/dev/null; then
 fi
 
 # --- Emacs: retire the daemon ---
-# We used to run emacs.service with a stowed drop-in. Emacs is now launched
-# per-invocation (terminal from the shell, GUI from SUPER+SHIFT+E), so tear down
-# whatever an older run of this script left enabled. Delete this stanza once every
-# machine has been through it.
+# We used to run emacs.service with a stowed drop-in. Emacs is no longer part of
+# this setup at all (removed 2026-12-17), so tear down whatever an older run of
+# this script left enabled. paperweight still had the daemon running on
+# 2026-12-17. Delete this stanza once every machine has been through it.
 if systemctl --user list-unit-files emacs.service &>/dev/null; then
     if [ "$(systemctl --user is-enabled emacs 2>/dev/null)" != "disabled" ]; then
         echo "Retiring the Emacs daemon..."

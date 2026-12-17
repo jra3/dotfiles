@@ -10,7 +10,6 @@ bpf
 cmake
 direnv
 efibootmgr
-emacs-wayland
 fwupd
 git-delta
 glow
